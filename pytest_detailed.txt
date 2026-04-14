@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.0.2, pluggy-1.6.0 -- C:\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sampy\Downloads\self_healing_ml_pipeline (1)\self_healing_ml_pipeline
+plugins: anyio-4.13.0
+collecting ... collected 27 items
+
+tests/test_data_validator.py::TestDataValidator::test_valid_dataframe_passes PASSED [  3%]
+tests/test_data_validator.py::TestDataValidator::test_empty_dataframe_fails PASSED [  7%]
+tests/test_data_validator.py::TestDataValidator::test_high_missing_values_fails PASSED [ 11%]
+tests/test_data_validator.py::TestDataValidator::test_exactly_below_missing_threshold_passes PASSED [ 14%]
+tests/test_data_validator.py::TestDataValidator::test_infinite_values_fails PASSED [ 18%]
+tests/test_data_validator.py::TestDataValidator::test_negative_values_fails PASSED [ 22%]
+tests/test_data_validator.py::TestDataValidator::test_stats_always_present PASSED [ 25%]
+tests/test_data_validator.py::TestDataValidator::test_multiple_issues_accumulated PASSED [ 29%]
+tests/test_data_validator.py::TestDataValidator::test_report_structure_always_returned PASSED [ 33%]
+tests/test_decision_engine.py::TestDecisionEngine::test_rule1_invalid_data_and_high_drift_retrains PASSED [ 37%]
+tests/test_decision_engine.py::TestDecisionEngine::test_rule2_high_drift_alone_retrains PASSED [ 40%]
+tests/test_decision_engine.py::TestDecisionEngine::test_rule3_invalid_data_low_drift_retrains PASSED [ 44%]
+tests/test_decision_engine.py::TestDecisionEngine::test_rule4_low_confidence_retrains PASSED [ 48%]
+tests/test_decision_engine.py::TestDecisionEngine::test_rule5_all_clear_continues PASSED [ 51%]
+tests/test_decision_engine.py::TestDecisionEngine::test_none_confidence_skips_rule4 FAILED [ 55%]
+
+================================== FAILURES ===================================
+_____________ TestDecisionEngine.test_none_confidence_skips_rule4 _____________
+tests\test_decision_engine.py:145: in test_none_confidence_skips_rule4
+    decision = engine.decide(
+pipeline\decision_engine.py:195: in decide
+    rules = self._build_rules(drift_score, validation_report, avg_confidence)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pipeline\decision_engine.py:149: in _build_rules
+    f"Average model confidence {avg_confidence:.3f} is below "
+                               ^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported format string passed to NoneType.__format__
+=========================== short test summary info ===========================
+FAILED tests/test_decision_engine.py::TestDecisionEngine::test_none_confidence_skips_rule4
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+======================== 1 failed, 14 passed in 2.11s =========================
